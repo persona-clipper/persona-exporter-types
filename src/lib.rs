@@ -12,21 +12,22 @@
 //! This crate is used in a custom [exporter](https://github.com/0DoubleDare/persona-exporter).
 //!
 //! **Also important**:
-//! All types and fields are primarily based on the [sysinfo](https://docs.rs/sysinfo/0.39.5/sysinfo/)
+//! All entities and fields are primarily based on the [sysinfo](https://docs.rs/sysinfo/0.39.5/sysinfo/)
 //! metrics collection library, but you are free to use them however
 //! and in whatever context you wish. The documentation simply describes
 //! the purpose of the fields from the perspective of this crate's developer
 //! and is relevant only if you are using [sysinfo](https://docs.rs/sysinfo/0.39.5/sysinfo/)
-//! (That does, however, absolve me of the responsibility of finishing the documentation :D )
+//! (That does, however, absolve me of the responsibility of finishing the
+//! documentation :D )
 //!
 //! Now, here is a brief summary of the information, making full use of
-//! all the structures like [`metrics::SystemInfo`], [`metrics::MemoryInfo`], [`metrics::DiskInfo`], [`metrics::NetworkInfo`],
-//! [`metrics::CpuListInfo`],
+//! all the structures like [`metrics::SystemInfo`], [`metrics::MemoryInfo`],
+//! [`metrics::DiskInfo`], [`metrics::NetworkInfo`], [`metrics::CpuListInfo`],
 //! [`metrics::ComponentListInfo`] with [`metrics::ComponentInfo`],
 //! [`metrics::ProcessListInfo`] with [`metrics::ProcessInfo`] :
 //!
 //! ```json
-//!{
+//! {
 //!   "system": {
 //!     "name": "NixOS",
 //!     "kernel_version": "7.0.10-zen1",
@@ -253,7 +254,11 @@
 //!
 //! In addition to the structures themselves, the crate provides
 //! functions for converting them: see [`ConvertTo`]
-
+// Set up cargo clippy
+#![deny(clippy::all)]
+#![warn(clippy::pedantic)]
+#![warn(clippy::nursery)]
+#![warn(clippy::missing_errors_doc)]
 pub const DEFAULT_UNKNOWN_MESSAGE: &str = "unknown";
 pub const DEFAULT_EMPTY_MESSAGE: &str = "empty";
 pub mod metrics;

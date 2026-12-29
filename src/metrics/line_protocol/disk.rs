@@ -42,9 +42,9 @@ impl FromWithMeasurement<&StorageMountPointInfo> for LineProtocolBuilder<Vec<u8>
     }
 }
 
-// impl FromWithMeasurement<&DiskInfo> for LineProtocolBuilder<Vec<u8>, AfterField> {
-//     fn from_with_name(value: &DiskInfo, measurement: &str) -> Self {
-//         LineProtocolBuilder::new()
+// impl FromWithMeasurement<&DiskInfo> for LineProtocolBuilder<Vec<u8>,
+// AfterField> {     fn from_with_name(value: &DiskInfo, measurement: &str) ->
+// Self {         LineProtocolBuilder::new()
 //             .measurement(measurement)
 //             .tag("name", unknown_or_value(&value.name))
 //             .tag("file_system", unknown_or_value(&value.file_system))
@@ -54,9 +54,9 @@ impl FromWithMeasurement<&StorageMountPointInfo> for LineProtocolBuilder<Vec<u8>
 //     }
 // }
 
-// impl FromWithMeasurement<&DiskListInfo> for LineProtocolBuilder<Vec<u8>, AfterField> {
-//     fn from_with_name(value: &DiskListInfo, measurement: &str) -> Self {
-//         LineProtocolBuilder::new()
+// impl FromWithMeasurement<&DiskListInfo> for LineProtocolBuilder<Vec<u8>,
+// AfterField> {     fn from_with_name(value: &DiskListInfo, measurement: &str)
+// -> Self {         LineProtocolBuilder::new()
 //             .measurement(measurement)
 //             .field("total_space", value.total_space)
 //             .field("total_available_space", value.total_available_space)

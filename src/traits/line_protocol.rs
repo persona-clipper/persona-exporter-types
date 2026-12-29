@@ -12,6 +12,7 @@ pub trait IntoWithMeasurement<T> {
 }
 
 pub trait InsertGlobalTags {
+    #[must_use]
     fn insert_global_tags(self, global_tags: &GlobalTags) -> Self;
 }
 

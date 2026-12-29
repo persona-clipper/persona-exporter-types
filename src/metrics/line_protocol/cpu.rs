@@ -11,7 +11,7 @@ impl FromWithMeasurement<&CpuThreadInfo> for LineProtocolBuilder<Vec<u8>, AfterF
             .insert_global_tags(global_tags)
             .tag("os_name", &value.os_name)
             .field("frequency", value.frequency)
-            .field("usage", value.cpu_usage as f64)
+            .field("usage", f64::from(value.cpu_usage))
     }
 }
 
@@ -21,7 +21,10 @@ impl FromWithMeasurement<&CpuListInfo> for LineProtocolBuilder<Vec<u8>, AfterFie
             .measurement(measurement)
             .insert_global_tags(global_tags)
             .field("global_cpu_usage", value.global_cpu_usage)
-            .field("threads", value.threads as i64)
-            .field("physical_core_count", value.physical_core_count as i64)
+            .field("threads", i64::from(value.threads))
+            .field(
+                "physical_core_count",
+                i64::try_from(value.physical_core_count).unwrap_or(i64::MAX),
+            )
     }
 }

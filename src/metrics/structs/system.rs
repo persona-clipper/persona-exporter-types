@@ -21,7 +21,7 @@ pub struct SystemInfo {
     /// The family to which your distribution belongs.
     /// for example, if you are using Ubuntu, the field
     /// value will be `["debian"]`, since Ubuntu is a derivative of Debian.
-    pub distribution_id_like: SmallVec<[CompactString; 2]>,
+    pub distribution_id_like: SmallVec<CompactString, 2>,
     // pub distribution_id_like: SmallVec::<[CompactString; 2]>,
     /// The UNIX time at which the system booted
     pub boot_time: u64,
@@ -36,7 +36,7 @@ pub struct SystemInfo {
     /// Metric showing the average load on processor threads
     pub load_average: LoadAverage,
 }
-/// Load Average structure for `load_avg` field in [CpuListInfo]
+/// Load Average structure for `load_avg` field in [`CpuListInfo`]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[derive(Default, Debug, Clone)]
 pub struct LoadAverage {
