@@ -12,7 +12,7 @@
 //! This crate is used in a custom [exporter](https://github.com/0DoubleDare/persona-exporter).
 //!
 //! **Also important**:
-//! All types and fields are primarily based on the [sysinfo](https://docs.rs/sysinfo/0.39.5/sysinfo/)
+//! All entities and fields are primarily based on the [sysinfo](https://docs.rs/sysinfo/0.39.5/sysinfo/)
 //! metrics collection library, but you are free to use them however
 //! and in whatever context you wish. The documentation simply describes
 //! the purpose of the fields from the perspective of this crate's developer

@@ -11,8 +11,8 @@ impl FromWithMeasurement<&ComponentInfo> for LineProtocolBuilder<Vec<u8>, AfterF
             .insert_global_tags(global_tags)
             .tag("id", &value.id)
             .tag("name", &value.name)
-            .field("temp", value.temp as i64)
-            .field("critical_temp", value.critical_temp as i64)
-            .field("max_temp", value.max_temp as i64)
+            .field("temp", f64::from(value.temp))
+            .field("critical_temp", f64::from(value.critical_temp))
+            .field("max_temp", f64::from(value.max_temp))
     }
 }

@@ -21,7 +21,7 @@ pub struct SystemInfo {
     /// The family to which your distribution belongs.
     /// for example, if you are using Ubuntu, the field
     /// value will be `["debian"]`, since Ubuntu is a derivative of Debian.
-    pub distribution_id_like: SmallVec<[CompactString; 2]>,
+    pub distribution_id_like: SmallVec<CompactString, 2>,
     // pub distribution_id_like: SmallVec::<[CompactString; 2]>,
     /// The UNIX time at which the system booted
     pub boot_time: u64,

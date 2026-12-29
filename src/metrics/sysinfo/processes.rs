@@ -6,7 +6,7 @@ use sysinfo::Process;
 use sysinfo::ProcessStatus as SysProcessStatus;
 
 pub trait FromWithNormalizeCpu<T> {
-    fn from_with_cpu(value: T, cpu_thread_count: usize) -> Self;
+    fn from_with_cpu(value: T, cpu_thread_count: u16) -> Self;
 }
 
 impl From<SysProcessStatus> for ProcessStatus {
@@ -25,7 +25,7 @@ impl From<SysProcessStatus> for ProcessStatus {
             SysProcessStatus::LockBlocked => Self::LockBlocked,
             SysProcessStatus::UninterruptibleDiskSleep => Self::UninterruptibleDiskSleep,
             SysProcessStatus::Suspended => Self::Suspended,
-            _ => Self::Unknown,
+            SysProcessStatus::Unknown(_) => Self::Unknown,
         }
     }
 }
@@ -63,7 +63,7 @@ impl From<SysProcessStatus> for ProcessStatus {
 // }
 
 impl FromWithNormalizeCpu<&Process> for ProcessInfo {
-    fn from_with_cpu(value: &Process, cpu_thread_count: usize) -> Self {
+    fn from_with_cpu(value: &Process, cpu_thread_count: u16) -> Self {
         let uid = value
             .user_id().map_or_else(|| DEFAULT_UNKNOWN_MESSAGE.to_compact_string(), |id| id.to_compact_string());
         let gid = value
@@ -80,7 +80,7 @@ impl FromWithNormalizeCpu<&Process> for ProcessInfo {
             disk_usage: DiskUsage::from(value.disk_usage()),
             program_id: value.pid().to_compact_string(),
             cpu_usage_per_thread: value.cpu_usage(),
-            global_cpu_usage: value.cpu_usage() / cpu_thread_count as f32,
+            global_cpu_usage: value.cpu_usage() / f32::from(cpu_thread_count),
             memory_usage: value.memory(),
             virtual_memory: value.virtual_memory(),
             run_time: value.run_time(),

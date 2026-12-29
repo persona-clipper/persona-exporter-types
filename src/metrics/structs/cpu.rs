@@ -9,10 +9,10 @@ pub struct CpuListInfo {
     /// System CPU usage. Measured as a percentage from 0%-100%
     pub global_cpu_usage: f64,
     /// Total number of logical threads
-    pub threads: usize,
+    pub threads: u16,
     /// Number of physical processor cores
     pub physical_core_count: usize,
-    pub cpu_cores: SmallVec<[CpuThreadInfo; 8]>,
+    pub cpu_cores: SmallVec<CpuThreadInfo, 8>,
 }
 
 /// Information about a single logical processor thread
