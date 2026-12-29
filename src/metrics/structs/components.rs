@@ -1,8 +1,9 @@
 use crate::metrics::traits::Clear;
 use compact_str::CompactString;
 
-/// The component information primarily consists of data regarding the temperatures of
-/// individual components (circuit boards, processor cores, etc.).
+/// The component information primarily consists of data regarding the
+/// temperatures of individual components (circuit boards, processor cores,
+/// etc.).
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[derive(Default, Debug, Clone)]
 pub struct ComponentListInfo {

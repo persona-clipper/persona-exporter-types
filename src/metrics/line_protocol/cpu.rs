@@ -22,6 +22,9 @@ impl FromWithMeasurement<&CpuListInfo> for LineProtocolBuilder<Vec<u8>, AfterFie
             .insert_global_tags(global_tags)
             .field("global_cpu_usage", value.global_cpu_usage)
             .field("threads", i64::from(value.threads))
-            .field("physical_core_count", i64::try_from(value.physical_core_count).unwrap_or(i64::MAX))
+            .field(
+                "physical_core_count",
+                i64::try_from(value.physical_core_count).unwrap_or(i64::MAX),
+            )
     }
 }

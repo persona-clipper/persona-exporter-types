@@ -58,4 +58,3 @@ impl Clear for StorageMountPointInfo {
         // self.available_space = 0;
     }
 }
-

@@ -47,11 +47,11 @@ impl From<SysProcessStatus> for ProcessStatus {
 //     .map(|id| id.to_compact_string())
 //     .unwrap_or_else(|| DEFAULT_UNKNOWN_MESSAGE.to_compact_string());
 // ProcessInfo {
-//     name: value.name().to_str().unwrap_or_else(|| DEFAULT_UNKNOWN_MESSAGE).to_compact_string(),
-//     status: ProcessStatus::from(value.status()),
-//     disk_usage: ProcessDiskUsage::from(value.disk_usage()),
-//     program_id: value.pid().to_compact_string(),
-//     cpu_usage: value.cpu_usage(),
+//     name: value.name().to_str().unwrap_or_else(||
+// DEFAULT_UNKNOWN_MESSAGE).to_compact_string(),     status:
+// ProcessStatus::from(value.status()),     disk_usage:
+// ProcessDiskUsage::from(value.disk_usage()),     program_id:
+// value.pid().to_compact_string(),     cpu_usage: value.cpu_usage(),
 //     memory_usage: value.memory(),
 //     virtual_memory: value.virtual_memory(),
 //     run_time: value.run_time(),
@@ -64,10 +64,14 @@ impl From<SysProcessStatus> for ProcessStatus {
 
 impl FromWithNormalizeCpu<&Process> for ProcessInfo {
     fn from_with_cpu(value: &Process, cpu_thread_count: u16) -> Self {
-        let uid = value
-            .user_id().map_or_else(|| DEFAULT_UNKNOWN_MESSAGE.to_compact_string(), |id| id.to_compact_string());
-        let gid = value
-            .group_id().map_or_else(|| DEFAULT_UNKNOWN_MESSAGE.to_compact_string(), |id| id.to_compact_string());
+        let uid = value.user_id().map_or_else(
+            || DEFAULT_UNKNOWN_MESSAGE.to_compact_string(),
+            |id| id.to_compact_string(),
+        );
+        let gid = value.group_id().map_or_else(
+            || DEFAULT_UNKNOWN_MESSAGE.to_compact_string(),
+            |id| id.to_compact_string(),
+        );
         // .unwrap_or_else(|| DEFAULT_UNKNOWN_MESSAGE.to_compact_string());
 
         Self {
@@ -93,10 +97,14 @@ impl FromWithNormalizeCpu<&Process> for ProcessInfo {
 
 impl From<&Process> for ProcessInfo {
     fn from(value: &Process) -> Self {
-        let uid = value
-            .user_id().map_or_else(|| DEFAULT_UNKNOWN_MESSAGE.to_compact_string(), |id| id.to_compact_string());
-        let gid = value
-            .group_id().map_or_else(|| DEFAULT_UNKNOWN_MESSAGE.to_compact_string(), |id| id.to_compact_string());
+        let uid = value.user_id().map_or_else(
+            || DEFAULT_UNKNOWN_MESSAGE.to_compact_string(),
+            |id| id.to_compact_string(),
+        );
+        let gid = value.group_id().map_or_else(
+            || DEFAULT_UNKNOWN_MESSAGE.to_compact_string(),
+            |id| id.to_compact_string(),
+        );
 
         Self {
             name: value

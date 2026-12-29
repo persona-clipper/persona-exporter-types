@@ -17,16 +17,17 @@
 //! and in whatever context you wish. The documentation simply describes
 //! the purpose of the fields from the perspective of this crate's developer
 //! and is relevant only if you are using [sysinfo](https://docs.rs/sysinfo/0.39.5/sysinfo/)
-//! (That does, however, absolve me of the responsibility of finishing the documentation :D )
+//! (That does, however, absolve me of the responsibility of finishing the
+//! documentation :D )
 //!
 //! Now, here is a brief summary of the information, making full use of
-//! all the structures like [`metrics::SystemInfo`], [`metrics::MemoryInfo`], [`metrics::DiskInfo`], [`metrics::NetworkInfo`],
-//! [`metrics::CpuListInfo`],
+//! all the structures like [`metrics::SystemInfo`], [`metrics::MemoryInfo`],
+//! [`metrics::DiskInfo`], [`metrics::NetworkInfo`], [`metrics::CpuListInfo`],
 //! [`metrics::ComponentListInfo`] with [`metrics::ComponentInfo`],
 //! [`metrics::ProcessListInfo`] with [`metrics::ProcessInfo`] :
 //!
 //! ```json
-//!{
+//! {
 //!   "system": {
 //!     "name": "NixOS",
 //!     "kernel_version": "7.0.10-zen1",

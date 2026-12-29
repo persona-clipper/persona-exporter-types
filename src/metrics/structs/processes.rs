@@ -5,7 +5,8 @@ use compact_str::CompactString;
 use core::fmt;
 use std::fmt::Formatter;
 
-/// System process information: top N processes and information from the exporter itself.
+/// System process information: top N processes and information from the
+/// exporter itself.
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[derive(Debug, Clone)]
 pub struct ProcessListInfo {
@@ -38,10 +39,12 @@ pub struct ProcessInfo {
     /// Unique process identifier
     pub program_id: CompactString,
 
-    /// Information about process usage (usually as a percentage) at a given point in time
+    /// Information about process usage (usually as a percentage) at a given
+    /// point in time
     pub cpu_usage_per_thread: f32,
     pub global_cpu_usage: f32,
-    /// Information about RAM usage (in bytes or another unit of measurement) at this moment in time
+    /// Information about RAM usage (in bytes or another unit of measurement) at
+    /// this moment in time
     pub memory_usage: u64,
     /// Information on swap file usage
     pub virtual_memory: u64,
@@ -66,7 +69,8 @@ pub enum ProcessStatus {
     Run,
     /// The process is idle and waiting for work (common on BSD).
     Idle,
-    /// The process finished execution but its parent has not read its exit code yet.
+    /// The process finished execution but its parent has not read its exit code
+    /// yet.
     Zombie,
     /// The process is sleeping and waiting for an event or signal.
     Sleep,
@@ -76,7 +80,8 @@ pub enum ProcessStatus {
     Stop,
     /// The process is dead and completely terminated.
     Dead,
-    /// The process is in a deep sleep but will wake up to handle a fatal signal.
+    /// The process is in a deep sleep but will wake up to handle a fatal
+    /// signal.
     Wakekill,
     /// The process is currently moving from sleep to a running state.
     Waking,
