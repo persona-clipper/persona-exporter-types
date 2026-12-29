@@ -64,10 +64,10 @@ where
 /// use persona_exporter_types::types::{ConvertTo, DataUnit};
 ///
 /// fn main() {
-///     let total_RAM: u64 = 16543600640;
-///     let gigabytes_RAM = total_RAM.to_dataunit(DataUnit::Bytes, DataUnit::GigaBytes);
+///     let total_RAM: f32 = 16_777_216.0;
+///     let gigabytes_RAM: f32 = total_RAM.to_dataunit(DataUnit::KiloBytes, DataUnit::GigaBytes);
 ///
-///     assert_eq!(gigabytes_RAM, 15.407428741455078);
+///     assert_eq!(gigabytes_RAM, 16f32);
 /// }
 /// ```
 pub trait ConvertTo {
